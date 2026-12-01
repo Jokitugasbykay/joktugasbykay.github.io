@@ -51,6 +51,43 @@
     .home-banner__content { width: 54%; }
 }
 @media (max-width: 820px) {
-    .home-banner { display: none; }
-    .hero-box.home-hero-mobile { display: flex !important; }
+    .home-banner {
+        display: block;
+        min-height: auto;
+        padding: 28px 20px 24px;
+        margin-bottom: 24px;
+        border-radius: 20px;
+    }
+    .home-banner__photo {
+        display: none !important;
+    }
+    .home-banner__content {
+        width: 100%;
+        max-width: none;
+    }
+    .home-banner h1 {
+        font-size: 32px;
+        line-height: 1.25;
+        margin-bottom: 14px;
+    }
+    .home-banner__description {
+        font-size: 15px;
+    }
+    .home-banner__actions {
+        margin-top: 20px;
+    }
+    .home-banner__actions button {
+        flex: 1 1 160px;
+    }
+    .home-banner__stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        max-width: none;
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-color);
+    }
+    .home-banner__stats strong {
+        font-size: 18px;
+    }
 }

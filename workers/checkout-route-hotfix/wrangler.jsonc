@@ -1,0 +1,115 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jokiin-checkout-route-hotfix",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-09-20",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "https://jokiin.my.id/",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://www.jokiin.my.id/",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://jokiin.my.id/services",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://jokiin.my.id/services/",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://www.jokiin.my.id/services",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://www.jokiin.my.id/services/",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://jokiin.my.id/privacy",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://jokiin.my.id/privacy/",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://www.jokiin.my.id/privacy",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://www.jokiin.my.id/privacy/",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://jokiin.my.id/terms",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://jokiin.my.id/terms/",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://www.jokiin.my.id/terms",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://www.jokiin.my.id/terms/",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://jokiin.my.id/assets/legal-page.css*",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://www.jokiin.my.id/assets/legal-page.css*",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://jokiin.my.id/testimonials",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://jokiin.my.id/testimonials/",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://www.jokiin.my.id/testimonials",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://www.jokiin.my.id/testimonials/",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://jokiin.my.id/prices",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://jokiin.my.id/prices/",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://www.jokiin.my.id/prices",
+      "zone_name": "jokiin.my.id"
+    },
+    {
+      "pattern": "https://www.jokiin.my.id/prices/",
+      "zone_name": "jokiin.my.id"
+    }
+  ],
+  "services": [
+    {
+      "binding": "STOREFRONT",
+      "service": "joktugasbykay-github-io"
+    }
+  ],
+  "vars": {
+    "TASK_UPLOADS_ENABLED": "true"
+  }
+}
