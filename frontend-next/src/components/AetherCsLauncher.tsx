@@ -83,6 +83,7 @@ export default function AetherCsLauncher() {
       .then(() => {
         if (!controller.signal.aborted) {
           setRuntimeState('ready');
+          setRuntimeError(null);
         }
       })
       .catch((err) => {
@@ -144,6 +145,7 @@ export default function AetherCsLauncher() {
           pageContext: pathname,
         });
         setRuntimeState('ready');
+        setRuntimeError(null);
         const botMsg: CsMessage = {
           id: `a-${Date.now()}`,
           role: 'assistant',

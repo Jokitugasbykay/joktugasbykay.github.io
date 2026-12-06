@@ -107,3 +107,15 @@ test('AETHER Rust/WASM runtime assets exist and execute JOKI.IN CS inference cle
   assert.match(parsed.reply, /10\.000|turnitin/i);
   assert.doesNotMatch(parsed.reply, /xauusd|win rate|profit factor/i);
 });
+
+test('AetherCsLauncher clears runtimeError when runtime acquisition or retry send succeeds', () => {
+  const launcherSrc = fs.readFileSync(
+    path.resolve(__dirname, '..', 'src', 'components', 'AetherCsLauncher.tsx'),
+    'utf8'
+  );
+  assert.match(
+    launcherSrc,
+    /setRuntimeState\('ready'\);\s*setRuntimeError\(null\);/,
+    'AetherCsLauncher must clear runtimeError after runtime or retry send succeeds'
+  );
+});
