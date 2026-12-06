@@ -1,12 +1,16 @@
 import { DigitalCategory, DigitalHeroSlide, DigitalProduct } from '../types/digital';
+import { PUBLIC_RUNTIME_ENV } from '../lib/env-config';
 
 export const ADMIN_KAYLA_ID = '92e7a1cb-2136-496a-913b-00cd402c04f5';
 
+const DIGITAL_API_PREFIX =
+  PUBLIC_RUNTIME_ENV.appEnv === 'staging' ? PUBLIC_RUNTIME_ENV.paymentApiBase : '';
+
 export const DIGITAL_API_ENDPOINTS = {
-  AUTH_VERIFY: '/api/digital-store/auth-verify',
-  PRODUCTS: '/api/digital-store/products',
-  CHECKOUT: '/api/digital-store/checkout',
-  ORDER_STATUS: '/api/digital-store/orders',
+  AUTH_VERIFY: `${DIGITAL_API_PREFIX}/api/digital-store/auth-verify`,
+  PRODUCTS: `${DIGITAL_API_PREFIX}/api/digital-store/products`,
+  CHECKOUT: `${DIGITAL_API_PREFIX}/api/digital-store/checkout`,
+  ORDER_STATUS: `${DIGITAL_API_PREFIX}/api/digital-store/orders`,
 } as const;
 
 export const formatRupiah = (amount: number): string => {

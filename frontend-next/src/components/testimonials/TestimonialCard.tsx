@@ -14,7 +14,8 @@ export default function TestimonialCard({ review, serviceName }: TestimonialCard
   const formattedDate = new Date(review.created_at).toLocaleDateString('id-ID', {
     day: 'numeric',
     month: 'long',
-    year: 'numeric'
+    year: 'numeric',
+    timeZone: 'Asia/Jakarta'
   });
 
   const ratingNum = Math.max(1, Math.min(5, Math.round(Number(review.rating) || 5)));

@@ -76,6 +76,90 @@ export default {
       return jsonResponse(request, env, { error: 'invalid_token' }, 401);
     }
 
+    // Mock Digital Store API (Staging only, matches jokiin-payment-api contract)
+    if (url.pathname.startsWith('/api/digital-store/')) {
+      const authHeader = request.headers.get('authorization') || '';
+      const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+      const adminToken = env.STAGING_ADMIN_TOKEN || 'staging-admin-jwt-demo';
+      if (!token) {
+        return jsonResponse(request, env, { error: 'Login admin diperlukan.', code: 'UNAUTHORIZED' }, 401);
+      }
+      if (token !== adminToken) {
+        return jsonResponse(request, env, { error: 'Akses ditolak (staging).', code: 'FORBIDDEN' }, 403);
+      }
+
+      if (url.pathname === '/api/digital-store/auth-verify' && request.method === 'GET') {
+        return jsonResponse(request, env, {
+          ok: true,
+          mode: 'staging-mock',
+          user_id: env.STAGING_ADMIN_ID || 'staging-admin-0000-0000-0000-000000000001',
+        });
+      }
+
+      if (url.pathname === '/api/digital-store/products' && request.method === 'GET') {
+        return jsonResponse(request, env, {
+          ok: true,
+          mode: 'staging-mock',
+          products: [
+            {
+              id: 'stg-mlbb-5',
+              slug: 'mlbb-5-diamonds',
+              nama: 'Mobile Legends 5 Diamonds (Staging)',
+              kategori: 'Top Up Game',
+              provider: 'Mobile Legends',
+              deskripsi: 'Mock produk digital staging.',
+              harga_dasar: 2590,
+              diskon_persen: 0,
+              stok: 99,
+              is_active: true,
+            },
+          ],
+        });
+      }
+
+      if (url.pathname.startsWith('/api/digital-store/products/') && request.method === 'GET') {
+        const slug = decodeURIComponent(url.pathname.slice('/api/digital-store/products/'.length));
+        return jsonResponse(request, env, {
+          ok: true,
+          mode: 'staging-mock',
+          product: {
+            id: `stg-${slug}`,
+            slug,
+            nama: `Produk Staging (${slug})`,
+            kategori: 'Top Up Game',
+            harga_dasar: 10000,
+            stok: 99,
+            is_active: true,
+          },
+        });
+      }
+
+      if (url.pathname === '/api/digital-store/checkout' && request.method === 'POST') {
+        const orderId = `STG-DIG-${Date.now()}`;
+        return jsonResponse(
+          request,
+          env,
+          {
+            ok: true,
+            mode: 'staging-mock',
+            order_id: orderId,
+            payment_status: 'PENDING',
+            payment_url: `https://jokiin-web-staging.gamingyoga14.workers.dev/produk-digital/pesanan/?order=${orderId}`,
+          },
+          201
+        );
+      }
+
+      if (url.pathname.startsWith('/api/digital-store/orders/') && request.method === 'GET') {
+        const orderId = decodeURIComponent(url.pathname.slice('/api/digital-store/orders/'.length));
+        return jsonResponse(request, env, {
+          ok: true,
+          mode: 'staging-mock',
+          order: { id: orderId, payment_status: 'PAID' },
+        });
+      }
+    }
+
     // Mock Promo Endpoint (Staging only)
     if (url.pathname === '/api/promo' && request.method === 'GET') {
       const code = (url.searchParams.get('code') || '').trim().toUpperCase();
