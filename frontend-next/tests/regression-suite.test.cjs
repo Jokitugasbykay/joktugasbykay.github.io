@@ -7,24 +7,23 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const parentRoot = path.resolve(root, '..');
-const outDir = path.join(root, 'out');
 const srcDir = path.join(root, 'src');
+const { fetchRuntimeRoute } = require('./_runtime-html.cjs');
 
-test('1. Static export directory contains exact matching URLs', () => {
+test('1. Runtime routes respond with valid HTML for exact matching URLs', async () => {
   const expectedRoutes = [
-    'index.html',
-    'invoice/index.html',
-    'payment/index.html',
-    'login/index.html',
-    'admin/index.html',
-    '404.html'
+    { path: '/', status: 200 },
+    { path: '/invoice/', status: 200 },
+    { path: '/payment/', status: 200 },
+    { path: '/login/', status: 200 },
+    { path: '/admin/', status: 200 },
+    { path: '/route-404-check/', status: 404 }
   ];
 
-  for (const rel of expectedRoutes) {
-    const filePath = path.join(outDir, rel);
-    assert.ok(fs.existsSync(filePath), `Export file must exist: ${rel}`);
-    const content = fs.readFileSync(filePath, 'utf8');
-    assert.ok(content.includes('<!DOCTYPE html>') || content.includes('<html'), `File must contain valid HTML: ${rel}`);
+  for (const item of expectedRoutes) {
+    const res = await fetchRuntimeRoute(item.path);
+    assert.equal(res.status, item.status, `Unexpected status for ${item.path}`);
+    assert.ok(res.html.includes('<!DOCTYPE html>') || res.html.includes('<html'), `Route must return valid HTML: ${item.path}`);
   }
 });
 
@@ -82,33 +81,34 @@ test('5. Supabase configuration matches root client config', () => {
   assert.ok(!nextConstants.includes('sb_publishable_'), 'Next.js constants must not contain publishable key');
 });
 
-test('6. Invoice export HTML contains prerendered loading fallback matching original page', () => {
-  const invoiceHtml = fs.readFileSync(path.join(outDir, 'invoice/index.html'), 'utf8');
-  assert.ok(invoiceHtml.includes('Memuat invoice...'), 'Invoice export must contain prerendered fallback matching original invoice/index.html');
+test('6. Invoice runtime HTML contains prerendered loading fallback matching original page', async () => {
+  const res = await fetchRuntimeRoute('/invoice/');
+  assert.ok(res.html.includes('Memuat invoice...'), 'Invoice route must contain prerendered fallback matching original invoice/index.html');
 });
 
-test('7. Login export HTML contains staff portal credentials input fields', () => {
-  const loginHtml = fs.readFileSync(path.join(outDir, 'login/index.html'), 'utf8');
-  assert.ok(loginHtml.includes('Portal Staf JOKI.IN'), 'Login export must contain header text');
-  assert.ok(loginHtml.includes('nama@jokiin.my.id'), 'Login export must contain email placeholder');
+test('7. Login runtime HTML contains staff portal credentials input fields', async () => {
+  const res = await fetchRuntimeRoute('/login/');
+  assert.ok(res.html.includes('Portal Staf JOKI.IN'), 'Login route must contain header text');
+  assert.ok(res.html.includes('nama@jokiin.my.id'), 'Login route must contain email placeholder');
 });
 
-test('8. Admin export HTML contains token auth input and status dropdown', () => {
-  const adminHtml = fs.readFileSync(path.join(outDir, 'admin/index.html'), 'utf8');
-  assert.ok(adminHtml.includes('Admin Pesanan'), 'Admin export must contain title text');
-  assert.ok(adminHtml.includes('Token admin'), 'Admin export must contain token placeholder');
-  assert.ok(adminHtml.includes('Sudah dibayar'), 'Admin export must contain paid option');
+test('8. Admin runtime HTML contains token auth input and status dropdown', async () => {
+  const res = await fetchRuntimeRoute('/admin/');
+  assert.ok(res.html.includes('Admin Pesanan'), 'Admin route must contain title text');
+  assert.ok(res.html.includes('Token admin'), 'Admin route must contain token placeholder');
+  assert.ok(res.html.includes('Sudah dibayar'), 'Admin route must contain paid option');
 });
 
-test('9. Root export HTML contains header, promo limits, and catalog markers', () => {
-  const indexHtml = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
-  assert.ok(indexHtml.includes('JOKI.IN'), 'Home export must contain brand name');
-  assert.ok(indexHtml.includes('Katalog Layanan &amp; Produk') || indexHtml.includes('Katalog Layanan & Produk'), 'Home export must contain catalog section');
+test('9. Root runtime HTML contains header, promo limits, and catalog markers', async () => {
+  const res = await fetchRuntimeRoute('/');
+  assert.ok(res.html.includes('JOKI.IN'), 'Home route must contain brand name');
+  assert.ok(res.html.includes('Katalog Layanan &amp; Produk') || res.html.includes('Katalog Layanan & Produk'), 'Home route must contain catalog section');
 });
 
-test('10. 404 export HTML contains error message and return link', () => {
-  const notFoundHtml = fs.readFileSync(path.join(outDir, '404.html'), 'utf8');
-  assert.ok(notFoundHtml.includes('404'), '404 export must contain 404 status code');
-  assert.ok(notFoundHtml.includes('Halaman Tidak Ditemukan'), '404 export must contain error description');
-  assert.ok(notFoundHtml.includes('Kembali ke Beranda'), '404 export must contain return link');
+test('10. 404 runtime HTML contains error message and return link', async () => {
+  const res = await fetchRuntimeRoute('/route-404-check/');
+  assert.equal(res.status, 404);
+  assert.ok(res.html.includes('404'), '404 route must contain 404 status code');
+  assert.ok(res.html.includes('Halaman Tidak Ditemukan'), '404 route must contain error description');
+  assert.ok(res.html.includes('Kembali ke Beranda'), '404 route must contain return link');
 });

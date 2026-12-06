@@ -1,7 +1,9 @@
-export const SUPABASE_URL = 'https://xdbnwjvxqtpkoaigedsk.supabase.co';
-export const SUPABASE_ANON_KEY = 'sb_publishable_WuihnHZo0ZJbVGCMe1sWJg_QVdRKw4z';
+import { PUBLIC_RUNTIME_ENV } from './env-config';
+
+export const SUPABASE_URL = PUBLIC_RUNTIME_ENV.supabaseUrl;
+export const SUPABASE_ANON_KEY = PUBLIC_RUNTIME_ENV.supabaseAnonKey;
 export const GOOGLE_RETURN_KEY = 'jokiin-google-return';
-const storageKey = 'sb-xdbnwjvxqtpkoaigedsk-auth-token';
+const storageKey = PUBLIC_RUNTIME_ENV.supabaseStorageKey;
 
 function cookies() {
   return new Map(document.cookie.split('; ').map((entry) => {

@@ -6,14 +6,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const outDir = path.join(root, 'out');
 const srcDir = path.join(root, 'src');
+const { fetchRuntimeRoute } = require('./_runtime-html.cjs');
 
-test('1. Payment static export file exists and contains valid HTML structure', () => {
-  const paymentPath = path.join(outDir, 'payment/index.html');
-  assert.ok(fs.existsSync(paymentPath), 'out/payment/index.html must exist');
-  const content = fs.readFileSync(paymentPath, 'utf8');
-  assert.ok(content.includes('<!DOCTYPE html>') || content.includes('<html'), 'Payment page must be valid HTML');
+test('1. Payment runtime route responds with valid HTML structure', async () => {
+  const res = await fetchRuntimeRoute('/payment/');
+  assert.equal(res.status, 200, 'GET /payment/ must return HTTP 200');
+  assert.ok(res.html.includes('<!DOCTYPE html>') || res.html.includes('<html'), 'Payment page must be valid HTML');
 });
 
 test('2. Checkout component contains all 5 steps', () => {

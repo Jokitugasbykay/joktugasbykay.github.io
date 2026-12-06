@@ -1,8 +1,10 @@
+import { PUBLIC_RUNTIME_ENV } from './env-config';
+
 export const SITE_CONFIG = {
   name: 'JOKI.IN',
   description: 'Solusi Tugas Kuliah dan Layanan Edukasi Cepat Terpercaya',
   url: 'https://jokiin.my.id',
-  apiBase: 'https://jokiin.my.id',
+  apiBase: PUBLIC_RUNTIME_ENV.paymentApiBase,
   supabaseUrl: '/api/supabase',
   supabaseAnonKey: 'public-proxy',
   limits: {
@@ -24,12 +26,14 @@ export function formatRupiah(amount: number): string {
   }).format(amount);
 }
 
+const PAYMENT_API_BASE = PUBLIC_RUNTIME_ENV.paymentApiBase;
+
 export const MAYAR_CONFIG = {
-  createPaymentUrl: 'https://jokiin-payment-api.gamingyoga14.workers.dev/api/create-mayar-payment',
-  checkoutSpecialUrl: 'https://jokiin-payment-api.gamingyoga14.workers.dev/api/checkout/spesial',
-  statusUrl: 'https://jokiin-payment-api.gamingyoga14.workers.dev/api/check-status',
-  promoUrl: 'https://jokiin-payment-api.gamingyoga14.workers.dev/api/promo',
-  uploadFileUrl: 'https://jokiin-payment-api.gamingyoga14.workers.dev/api/upload-task-file',
+  createPaymentUrl: `${PAYMENT_API_BASE}/api/create-mayar-payment`,
+  checkoutSpecialUrl: `${PAYMENT_API_BASE}/api/checkout/spesial`,
+  statusUrl: `${PAYMENT_API_BASE}/api/check-status`,
+  promoUrl: `${PAYMENT_API_BASE}/api/promo`,
+  uploadFileUrl: `${PAYMENT_API_BASE}/api/upload-task-file`,
   whatsappAdmin: '601155639233'
 } as const;
 

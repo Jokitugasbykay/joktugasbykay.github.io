@@ -1,0 +1,19 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "jokiin-payment-api-staging",
+  "main": "worker.js",
+  "compatibility_date": "2026-09-20",
+  "workers_dev": true,
+  "vars": {
+    "APP_ENV": "staging",
+    "ALLOWED_ORIGIN": "https://jokiin-web-staging.gamingyoga14.workers.dev",
+    "STAGING_ADMIN_ID": "staging-admin-0000-0000-0000-000000000001",
+    "STAGING_NON_ADMIN_ID": "staging-user-0000-0000-0000-000000000002"
+  },
+  "r2_buckets": [
+    {
+      "binding": "TASK_ATTACHMENTS",
+      "bucket_name": "jokiin-task-attachments-staging"
+    }
+  ]
+}

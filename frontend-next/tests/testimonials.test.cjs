@@ -6,18 +6,18 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const outDir = path.join(root, 'out');
 const srcDir = path.join(root, 'src');
+const { fetchRuntimeRoute } = require('./_runtime-html.cjs');
 
-test('1. Testimonials hub page is generated in static export', () => {
-  const hubPath = path.join(outDir, 'testimonials/index.html');
-  assert.ok(fs.existsSync(hubPath), 'Testimonials hub out/testimonials/index.html must exist');
-  const content = fs.readFileSync(hubPath, 'utf8');
+test('1. Testimonials hub page renders in Next.js runtime', async () => {
+  const res = await fetchRuntimeRoute('/testimonials/');
+  assert.equal(res.status, 200, 'GET /testimonials/ must return HTTP 200');
+  const content = res.html;
   assert.ok(content.includes('Testimoni &amp; Kepuasan Pelanggan JOKI.IN') || content.includes('Testimoni Layanan'), 'Hub must contain title');
   assert.ok(content.includes('makalah') && content.includes('ppt'), 'Hub must list services');
 });
 
-test('2. Dynamic slug routes exist for both canonical and joki- prefixed slugs', () => {
+test('2. Dynamic slug routes render for both canonical and joki- prefixed slugs', async () => {
   const sampleSlugs = [
     'makalah',
     'joki-makalah',
@@ -32,21 +32,22 @@ test('2. Dynamic slug routes exist for both canonical and joki- prefixed slugs',
   ];
 
   for (const slug of sampleSlugs) {
-    const filePath = path.join(outDir, `testimonials/${slug}/index.html`);
-    assert.ok(fs.existsSync(filePath), `Export file must exist: testimonials/${slug}/index.html`);
-    const content = fs.readFileSync(filePath, 'utf8');
-    assert.ok(content.includes('<!DOCTYPE html>') || content.includes('<html'), `File must contain valid HTML for slug: ${slug}`);
+    const res = await fetchRuntimeRoute(`/testimonials/${slug}/`);
+    assert.equal(res.status, 200, `GET /testimonials/${slug}/ must return HTTP 200`);
+    assert.ok(res.html.includes('<!DOCTYPE html>') || res.html.includes('<html'), `Response must contain valid HTML for slug: ${slug}`);
   }
 });
 
-test('3. Testimonials detail page contains service information and reviews', () => {
-  const makalahHtml = fs.readFileSync(path.join(outDir, 'testimonials/makalah/index.html'), 'utf8');
+test('3. Testimonials detail page contains service information and reviews', async () => {
+  const res = await fetchRuntimeRoute('/testimonials/makalah/');
+  assert.equal(res.status, 200);
+  const makalahHtml = res.html;
   assert.ok(makalahHtml.includes('Makalah'), 'Makalah page must contain service name');
   assert.ok(makalahHtml.includes('ulasan terverifikasi') || makalahHtml.includes('pelanggan puas'), 'Must include ratings breakdown');
   assert.ok(makalahHtml.includes('Pesan Layanan Ini'), 'Must include order button link');
 });
 
-test('4. Customer privacy is strictly protected (names are masked, no phone or email exposed)', () => {
+test('4. Customer privacy is strictly protected (names are masked, no phone or email exposed)', async () => {
   const dataPath = path.join(srcDir, 'data/testimonialsData.json');
   assert.ok(fs.existsSync(dataPath), 'testimonialsData.json must exist');
   const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
@@ -61,8 +62,8 @@ test('4. Customer privacy is strictly protected (names are masked, no phone or e
     assert.ok(!review.email, 'Review data must not contain email');
   }
 
-  const sampleHtml = fs.readFileSync(path.join(outDir, 'testimonials/makalah/index.html'), 'utf8');
-  assert.ok(!/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(sampleHtml), 'HTML must not leak customer email addresses');
+  const res = await fetchRuntimeRoute('/testimonials/makalah/');
+  assert.ok(!/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(res.html), 'HTML must not leak customer email addresses');
 });
 
 test('5. No em dashes or en dashes exist in testimonials files', () => {

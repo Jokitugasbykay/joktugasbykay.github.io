@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jokiin-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-09-20",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "SUPABASE_URL": "https://xdbnwjvxqtpkoaigedsk.supabase.co",
+    "SUPABASE_ANON_KEY": "sb_publishable_WuihnHZo0ZJbVGCMe1sWJg_QVdRKw4z",
+    "ADMIN_KAYLA_ID": "92e7a1cb-2136-496a-913b-00cd402c04f5"
+  },
+  "env": {
+    "staging": {
+      "name": "jokiin-web-staging",
+      "workers_dev": true,
+      "assets": {
+        "directory": ".open-next/assets",
+        "binding": "ASSETS"
+      },
+      "vars": {
+        "APP_ENV": "staging",
+        "SUPABASE_URL": "https://jokiin-payment-api-staging.gamingyoga14.workers.dev"
+      },
+      "services": [
+        {
+          "binding": "STAGING_AUTH_SERVICE",
+          "service": "jokiin-payment-api-staging"
+        }
+      ]
+    }
+  }
+}

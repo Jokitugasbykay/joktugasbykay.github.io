@@ -11,6 +11,7 @@ tests/*.png
 
 frontend-next/.toolchain/
 frontend-next/.next/
+frontend-next/.open-next/
 frontend-next/out/
 frontend-next/.verification/
 frontend-next/*.tsbuildinfo

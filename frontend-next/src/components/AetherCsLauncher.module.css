@@ -37,7 +37,7 @@
   overflow: hidden;
   border: 1px solid var(--border-color, rgba(148, 163, 184, 0.28));
   background: var(--card-solid, #ffffff);
-  color: var(--text-primary, #0f172a);
+  color: var(--text-main, #0f172a);
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.24);
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
@@ -100,7 +100,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background: var(--bg-secondary, #f8fafc);
+  background: var(--bg-color, #f8fcfa);
 }
 
 .botBubble,
@@ -117,7 +117,7 @@
 .botBubble {
   align-self: flex-start;
   background: var(--card-solid, #ffffff);
-  color: var(--text-primary, #0f172a);
+  color: var(--text-main, #0f172a);
   border: 1px solid var(--border-color, rgba(148, 163, 184, 0.25));
 }
 
@@ -135,9 +135,9 @@
   margin-top: 8px;
   padding: 5px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(6, 120, 81, 0.35);
-  background: rgba(6, 120, 81, 0.1);
-  color: #067851;
+  border: 1px solid var(--primary, #067851);
+  background: rgba(6, 120, 81, 0.12);
+  color: var(--primary, #067851);
   font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
@@ -146,14 +146,18 @@
 .metaText {
   margin-top: 4px;
   font-size: 0.68rem;
-  opacity: 0.65;
+  color: var(--text-muted, #475569);
+}
+
+.userBubble .metaText {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .errorBanner {
   padding: 8px 10px;
   border-radius: 8px;
-  background: rgba(239, 68, 68, 0.12);
-  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--error, #dc2626);
   font-size: 0.75rem;
 }
 
@@ -171,8 +175,8 @@
   padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid var(--border-color, rgba(148, 163, 184, 0.35));
-  background: var(--bg-secondary, #f1f5f9);
-  color: var(--text-primary, #0f172a);
+  background: var(--surface-secondary, #f1f5f9);
+  color: var(--text-main, #0f172a);
   font-size: 0.74rem;
   font-weight: 600;
   cursor: pointer;
@@ -197,8 +201,8 @@
   padding: 8px 12px;
   border-radius: 10px;
   border: 1px solid var(--border-color, rgba(148, 163, 184, 0.35));
-  background: var(--bg-secondary, #f8fafc);
-  color: var(--text-primary, #0f172a);
+  background: var(--surface-secondary, #f8fafc);
+  color: var(--text-main, #0f172a);
   font-size: 0.82rem;
 }
 

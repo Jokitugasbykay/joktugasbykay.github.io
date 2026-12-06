@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import type { AdminOrder } from '@/types/admin';
+import { PUBLIC_RUNTIME_ENV } from '@/lib/env-config';
 import styles from './admin.module.css';
 
 export default function AdminOrdersPage() {
@@ -89,7 +90,7 @@ export default function AdminOrdersPage() {
     setFolderMessage('Menyimpan folder…');
 
     try {
-      const paymentApi = 'https://jokiin-payment-api.gamingyoga14.workers.dev';
+      const paymentApi = PUBLIC_RUNTIME_ENV.paymentApiBase;
       const res = await fetch(`${paymentApi}/api/task-folder`, {
         method: 'PUT',
         headers: {
